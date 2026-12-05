@@ -1,11 +1,11 @@
-FROM eclipse-temurin:21-jdk AS build
-WORKDIR /build
-COPY . .
-RUN chmod +x gradlew && ./gradlew bootJar --no-daemon
+FROM gradle:9.2.1-jdk21-corretto AS build
+WORKDIR /home/gradle/project
+COPY --chown=gradle:gradle . .
+RUN gradle bootJar --no-daemon
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /build/build/libs/*.jar app.jar
+COPY --from=build /home/gradle/project/build/libs/*.jar app.jar
 EXPOSE 9820
 ENTRYPOINT ["java", "-jar", "app.jar"]
 
