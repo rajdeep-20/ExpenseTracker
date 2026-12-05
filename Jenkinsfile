@@ -6,7 +6,7 @@ pipeline {
         // CHANGE THIS to your Docker Hub username
         // -------------------------------------------------------
         DOCKER_HUB             = 'rajdeep20'
-        DOCKER_CREDENTIALS_ID  = 'rajdeep20'   // Jenkins credential ID (set token in Jenkins Credentials, not here)
+        DOCKER_CREDENTIALS_ID  = '025f33cd-98cf-4a9c-be93-1fc40e131820'   // Jenkins credential ID (set token in Jenkins Credentials, not here)
         KUBECONFIG_CREDENTIALS_ID = 'k8s-kubeconfig'       // Jenkins credential ID
 
         // Image tag: use build number for traceability
