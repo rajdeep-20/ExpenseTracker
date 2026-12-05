@@ -1,6 +1,5 @@
 # ============================================================
 # Auth Service — port 9811
-# Replace YOUR_DOCKERHUB_USERNAME with your Docker Hub username
 # ============================================================
 apiVersion: v1
 kind: Service
@@ -32,7 +31,7 @@ spec:
     spec:
       containers:
         - name: auth-service
-          image: YOUR_DOCKERHUB_USERNAME/auth-service:latest
+          image: rajdeep20/auth-service:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 9811
@@ -169,7 +168,7 @@ spec:
     spec:
       containers:
         - name: expense-service
-          image: YOUR_DOCKERHUB_USERNAME/expense-service:latest
+          image: rajdeep20/expense-service:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 9820
@@ -234,7 +233,7 @@ spec:
     spec:
       containers:
         - name: ds-service
-          image: YOUR_DOCKERHUB_USERNAME/ds-service:latest
+          image: rajdeep20/ds-service:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8010

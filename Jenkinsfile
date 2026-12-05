@@ -6,7 +6,7 @@ pipeline {
         // CHANGE THIS to your Docker Hub username
         // -------------------------------------------------------
         DOCKER_HUB             = 'rajdeep20'
-        DOCKER_CREDENTIALS_ID  = 'rajdeep20'   // Jenkins credential ID
+        DOCKER_CREDENTIALS_ID  = 'rajdeep20'   // Jenkins credential ID (set token in Jenkins Credentials, not here)
         KUBECONFIG_CREDENTIALS_ID = 'k8s-kubeconfig'       // Jenkins credential ID
 
         // Image tag: use build number for traceability
@@ -109,7 +109,6 @@ pipeline {
                 withKubeConfig([credentialsId: "${KUBECONFIG_CREDENTIALS_ID}"]) {
                     sh """
                         # --- Apply all manifests (idempotent) ---
-                        kubectl apply -f k8s/00-namespace-secrets.yaml
                         kubectl apply -f k8s/01-zookeeper-kafka.yaml
                         kubectl apply -f k8s/02-mysql.yaml
 
